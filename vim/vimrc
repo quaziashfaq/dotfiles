@@ -70,6 +70,14 @@ set showmatch                   " show matching brackets.
 
 
 
+" Installing the vim-plug automatically.
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  execute '!curl -fLo ' . data_dir . '/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+
 
 "
 "Any thought is word, any word is a file, any file is an entry and any entry is searchable (:E netrw is clarity)
@@ -84,8 +92,14 @@ Plug 'lervag/vimtex'
 Plug 'girishji/autosuggest.vim'
 Plug 'sirver/ultisnips'
 Plug 'honza/vim-snippets'
-
 call plug#end()
+
+" Installing all the vim packages.
+autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  \| PlugInstall --sync | source $MYVIMRC
+\| endif
+
+
 
 
 
