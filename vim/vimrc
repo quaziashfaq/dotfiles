@@ -222,7 +222,7 @@ set splitright
 
 
 " Learn vimscript the hard way
-echom ">^.^<"
+" echo ">^.^<"
 map - ddp
 map _ ddkP
 " Add blank line below (remains in Normal Mode)
@@ -302,5 +302,4 @@ let g:UltiSnipsSnippetDirectories = [$HOME.'/.vim/UltiSnips', 'UltiSnips']
 " Automatic update frequency
 set updatetime=600000
 autocmd CursorHold,CursorHoldI * update
-
 
