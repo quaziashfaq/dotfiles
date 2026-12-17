@@ -19,6 +19,7 @@ alias ll='ls -l'
 alias lla='ls -lla'
 alias ltr='ls -ltr'
 alias python='python3'
+alias grep='grep --color'
 
 #alias rs='rlwrap sbcl'
 alias myip="curl http://ipecho.net/plain; echo"
@@ -31,3 +32,4 @@ export PATH=/home/ash/.local/share/gem/ruby/3.0.0/bin:$PATH
 export PS1='%n@%m %~/ 
 $ '
 
+eval "$(/opt/homebrew/bin/brew shellenv)"

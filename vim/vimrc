@@ -84,6 +84,7 @@ Plug 'lervag/vimtex'
 Plug 'girishji/autosuggest.vim'
 Plug 'sirver/ultisnips'
 Plug 'honza/vim-snippets'
+Plug 'dhruvasagar/vim-table-mode'
 
 call plug#end()
 
@@ -208,7 +209,7 @@ set splitright
 
 
 " Learn vimscript the hard way
-echom ">^.^<"
+" echom ">^.^<"
 map - ddp
 map _ ddkP
 " Add blank line below (remains in Normal Mode)
