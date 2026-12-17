@@ -70,6 +70,14 @@ set showmatch                   " show matching brackets.
 
 
 
+" Installing the vim-plug automatically.
+let data_dir = has('nvim') ? stdpath('data') . '/site' : '~/.vim'
+if empty(glob(data_dir . '/autoload/plug.vim'))
+  execute '!curl -fLo ' . data_dir . '/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim'
+  autocmd VimEnter * PlugInstall --sync | source $MYVIMRC
+endif
+
+
 
 "
 "Any thought is word, any word is a file, any file is an entry and any entry is searchable (:E netrw is clarity)
@@ -85,8 +93,16 @@ Plug 'girishji/autosuggest.vim'
 Plug 'sirver/ultisnips'
 Plug 'honza/vim-snippets'
 Plug 'dhruvasagar/vim-table-mode'
-
+Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
+Plug 'junegunn/fzf.vim'
 call plug#end()
+
+" Installing all the vim packages.
+autocmd VimEnter * if len(filter(values(g:plugs), '!isdirectory(v:val.dir)'))
+  \| PlugInstall --sync | source $MYVIMRC
+\| endif
+
+
 
 
 
@@ -101,7 +117,7 @@ filetype plugin indent on
 
 " Vimwiki customizations
 let g:vimwiki_global_ext = 0 
-let g:vimwiki_list = [{'path': '~/Documents/notes/'}]
+let g:vimwiki_list = [{'path': '~/Documents/notes01/', 'syntax': 'markdown', 'ext': '.md'}]
 let g:vimwiki_folding='expr:quick'
 "let g:vimwiki_list = [{'path': '~/wiki/', 'syntax': 'markdown', 'ext': 'md'}]
 
@@ -209,7 +225,8 @@ set splitright
 
 
 " Learn vimscript the hard way
-" echom ">^.^<"
+echom ">^.^<"
+" echo ">^.^<"
 map - ddp
 map _ ddkP
 " Add blank line below (remains in Normal Mode)
@@ -244,9 +261,6 @@ vnoremap <leader>" <esc>`<i"<esc>`>la"<esc>l
 " Visual Block
 nnoremap <leader>vb <c-v>
 
-" nnoremap H 0
-" nnoremap L $
-"onoremap p i(
 onoremap b /return<cr>
 onoremap in( :<c-u>normal! f(vi(<cr>
 onoremap il( :<c-u>normal! F)vi(<cr>
@@ -288,5 +302,9 @@ let g:UltiSnipsJumpBackwardTrigger = '<s-tab>'
 let g:UltiSnipsEditSplit = 'vertical'
 let g:UltiSnipsSnippetDirectories = [$HOME.'/.vim/UltiSnips', 'UltiSnips']
 
+
+" Automatic update frequency
+set updatetime=600000
+autocmd CursorHold,CursorHoldI * update
 
 
