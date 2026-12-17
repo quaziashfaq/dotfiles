@@ -8,6 +8,7 @@ set wildmode=longest,list   " get bash-like tab completions <Test><Test><Test>
 "Swap ; with : to reduce pinky strain
 nnoremap ; :
 
+
 let mapleader=","
 "map <leader>w <C-w>
 
