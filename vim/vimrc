@@ -92,6 +92,7 @@ Plug 'lervag/vimtex'
 Plug 'girishji/autosuggest.vim'
 Plug 'sirver/ultisnips'
 Plug 'honza/vim-snippets'
+Plug 'junegunn/fzf.vim'
 call plug#end()
 
 " Installing all the vim packages.
@@ -114,7 +115,7 @@ filetype plugin indent on
 
 " Vimwiki customizations
 let g:vimwiki_global_ext = 0 
-let g:vimwiki_list = [{'path': '~/Documents/notes/'}]
+let g:vimwiki_list = [{'path': '~/Documents/notes01/', 'syntax': 'markdown', 'ext': '.md'}]
 let g:vimwiki_folding='expr:quick'
 "let g:vimwiki_list = [{'path': '~/wiki/', 'syntax': 'markdown', 'ext': 'md'}]
 
@@ -302,4 +303,5 @@ let g:UltiSnipsSnippetDirectories = [$HOME.'/.vim/UltiSnips', 'UltiSnips']
 " Automatic update frequency
 set updatetime=600000
 autocmd CursorHold,CursorHoldI * update
+
 
